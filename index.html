@@ -3,52 +3,70 @@
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#ff9ecf">
-<title>PINK CASIO Calculator</title>
+<meta name="theme-color" content="#ff7eb6">
+<title>PINK CASIO</title>
 <style>
-body{background:#ffe6f2;display:flex;justify-content:center;padding:20px;font-family:Arial}
-.calc{background:#ff9ecf;width:320px;padding:18px;border-radius:25px;box-shadow:0 10px 0 #e56bab}
-.top{display:flex;justify-content:space-between;align-items:center}
-.logo{font-weight:900;font-size:22px;letter-spacing:2px;color:white}
-.solar{background:#3a2f1d;width:110px;height:28px;border-radius:4px;border:3px solid white}
-.model{text-align:right;font-size:11px;color:white}
-#display{background:#ffe6f2;width:100%;height:65px;font-size:34px;text-align:right;border:none;border-radius:10px;padding:5px;box-sizing:border-box;margin:12px 0;color:#c2185b}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-button{height:52px;font-size:20px;font-weight:bold;border-radius:12px;border:none;cursor:pointer;background:#ff5da2;color:white}
-button.num{background:white;color:#c2185b}
-button.op{background:#c2185b;color:white}
-button.eq{background:#c2185b}
-button.clear{background:#7b003f}
-button:active{transform:scale(0.95)}
+*{box-sizing:border-box}
+body{margin:0;background:#ffd6e7;display:flex;justify-content:center;padding:15px;font-family:Arial,sans-serif}
+.calc{width:340px;background:linear-gradient(180deg,#ff8fc0,#ff5da2);padding:16px 16px 22px;border-radius:28px 28px 32px 32px;box-shadow:0 12px 0 #c2185b, 0 20px 30px rgba(0,0,0,.25)}
+.top{display:flex;justify-content:space-between;align-items:center;color:white}
+.brand{font-weight:900;font-size:24px;letter-spacing:1px}
+.brand small{font-size:10px;letter-spacing:3px;display:block;font-weight:400}
+.solar{background:#2e2418;width:115px;height:30px;border-radius:5px;border:3px solid #ffd6e7;box-shadow:inset 0 0 0 1px #000}
+.model{text-align:right;font-size:11px;color:white;margin:6px 0 4px;font-weight:bold}
+.screen-wrap{background:#e8e8e8;padding:10px;border-radius:12px;box-shadow:inset 0 2px 5px #999}
+#display{width:100%;height:72px;background:#fdeeff;border:none;border-radius:6px;font-size:36px;text-align:right;padding:5px 10px;color:#4a0030;font-family:'Courier New',monospace;box-shadow:inset 0 2px 6px #aaa}
+.hint{font-size:10px;text-align:right;color:#666;margin-top:3px}
+.row{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+.row2{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px}
+button{border:none;border-radius:8px;cursor:pointer;font-weight:bold;box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.small{height:30px;font-size:11px;background:#5a0030;color:white}
+.small2{height:30px;font-size:11px;background:#ff9ecf;color:#5a0030}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.key{height:48px;font-size:20px;background:#2b2b2b;color:white;border-radius:10px}
+.num{background:#fff;color:#222}
+.op{background:#ff2e88;color:white}
+.eq{background:#5a0030;color:white;height:48px}
+button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
 <div class="calc">
-  <div class="top"><div class="logo">CASIO</div><div class="solar"></div></div>
-  <div class="model">fx-991 LUNGA PINK &nbsp; 💖</div>
-  <input id="display" readonly value="0">
-  <div class="grid">
-    <button class="clear" onclick="clr()">C</button>
-    <button onclick="del()">DEL</button>
-    <button onclick="add('%')">%</button>
-    <button class="op" onclick="add('/')">÷</button>
-    <button class="num" onclick="add('7')">7</button>
-    <button class="num" onclick="add('8')">8</button>
-    <button class="num" onclick="add('9')">9</button>
-    <button class="op" onclick="add('*')">×</button>
-    <button class="num" onclick="add('4')">4</button>
-    <button class="num" onclick="add('5')">5</button>
-    <button class="num" onclick="add('6')">6</button>
-    <button class="op" onclick="add('-')">-</button>
-    <button class="num" onclick="add('1')">1</button>
-    <button class="num" onclick="add('2')">2</button>
-    <button class="num" onclick="add('3')">3</button>
-    <button class="op" onclick="add('+')">+</button>
-    <button class="num" onclick="add('0')">0</button>
-    <button class="num" onclick="add('.')">.</button>
-    <button class="num" onclick="add('**')">x²</button>
-    <button class="eq" onclick="calc()">=</button>
-  </div>
+ <div class="top"><div class="brand">CASIO<small>NATURAL-V.P.A.M.</small></div><div class="solar"></div></div>
+ <div class="model">fx-991 LUNGA &nbsp; PINK EDITION</div>
+ <div class="screen-wrap"><input id="display" readonly value="0"><div class="hint">PINK CASIO • LUNGA</div></div>
+ <div class="row">
+  <button class="small">SHIFT</button><button class="small">ALPHA</button><button class="small">◀</button><button class="small">▶</button><button class="small">MODE</button><button class="small">ON</button>
+ </div>
+ <div class="row2">
+  <button class="small2" onclick="add('**2')">x²</button>
+  <button class="small2" onclick="add('**')">xⁿ</button>
+  <button class="small2" onclick="add('(')">(</button>
+  <button class="small2" onclick="add(')')">)</button>
+  <button class="small2" onclick="add('/')">÷</button>
+ </div>
+ <div class="grid">
+  <button class="key num" onclick="add('7')">7</button>
+  <button class="key num" onclick="add('8')">8</button>
+  <button class="key num" onclick="add('9')">9</button>
+  <button class="key" style="background:#ff2e88" onclick="del()">DEL</button>
+  <button class="key num" onclick="add('4')">4</button>
+  <button class="key num" onclick="add('5')">5</button>
+  <button class="key num" onclick="add('6')">6</button>
+  <button class="key op" onclick="add('*')">×</button>
+  <button class="key num" onclick="add('1')">1</button>
+  <button class="key num" onclick="add('2')">2</button>
+  <button class="key num" onclick="add('3')">3</button>
+  <button class="key op" onclick="add('-')">-</button>
+  <button class="key num" onclick="add('0')">0</button>
+  <button class="key num" onclick="add('.')">.</button>
+  <button class="key" style="background:#5a0030" onclick="clr()">AC</button>
+  <button class="key op" onclick="add('+')">+</button>
+ </div>
+ <div class="grid" style="grid-template-columns:1fr 1fr">
+  <button class="key" style="background:#5a0030" onclick="add('%')">%</button>
+  <button class="eq" onclick="calc()">=</button>
+ </div>
 </div>
 <script>
 let d=document.getElementById('display');
